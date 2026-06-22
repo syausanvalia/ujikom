@@ -11,7 +11,7 @@
 <!-- Stats Dashboard Grid -->
 <div class="row g-4 mb-5">
     <div class="col-xl-3 col-md-6">
-        <div class="card card-custom border-0 p-4 bg-primary text-white h-100" style="background: linear-gradient(135deg, #0d6efd, #0284c7) !important;">
+        <div class="card card-custom border-0 p-4 bg-grad-primary text-white h-100">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-white-50 text-uppercase mb-1 fw-bold fs-8">Total Data Obat</h6>
@@ -28,7 +28,7 @@
     </div>
 
     <div class="col-xl-3 col-md-6">
-        <div class="card card-custom border-0 p-4 bg-success text-white h-100" style="background: linear-gradient(135deg, #198754, #10b981) !important;">
+        <div class="card card-custom border-0 p-4 bg-grad-success text-white h-100">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-white-50 text-uppercase mb-1 fw-bold fs-8">Transaksi Penjualan</h6>
@@ -45,7 +45,7 @@
     </div>
 
     <div class="col-xl-3 col-md-6">
-        <div class="card card-custom border-0 p-4 bg-danger text-white h-100" style="background: linear-gradient(135deg, #dc3545, #f43f5e) !important;">
+        <div class="card card-custom border-0 p-4 bg-grad-danger text-white h-100">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <h6 class="text-white-50 text-uppercase mb-1 fw-bold fs-8">Obat Kedaluwarsa</h6>
@@ -62,17 +62,17 @@
     </div>
 
     <div class="col-xl-3 col-md-6">
-        <div class="card card-custom border-0 p-4 bg-warning text-dark h-100" style="background: linear-gradient(135deg, #ffc107, #f59e0b) !important;">
+        <div class="card card-custom border-0 p-4 bg-grad-warning text-white h-100">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <h6 class="text-dark-50 text-uppercase mb-1 fw-bold fs-8">Obat Stok Menipis (&lt; 10)</h6>
-                    <h2 class="fw-bold mb-0 text-dark">{{ $stokMenipis }}</h2>
+                    <h6 class="text-white-50 text-uppercase mb-1 fw-bold fs-8">Obat Stok Menipis (&lt; 10)</h6>
+                    <h2 class="fw-bold mb-0 text-white">{{ $stokMenipis }}</h2>
                 </div>
-                <div class="fs-1 text-dark-50">
+                <div class="fs-1 text-white-50">
                     <i class="fa-solid fa-triangle-exclamation"></i>
                 </div>
             </div>
-            <a href="{{ route('apoteker.obat.index') }}?search=" class="text-dark mt-3 text-decoration-none fs-8 fw-medium">
+            <a href="{{ route('apoteker.obat.index') }}?search=" class="text-white mt-3 text-decoration-none fs-8 fw-medium">
                 Cek Stok Obat <i class="fa-solid fa-arrow-right ms-1"></i>
             </a>
         </div>

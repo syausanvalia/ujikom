@@ -93,13 +93,33 @@
     <div class="col-lg-8">
         <!-- Drug Catalog for logged in customer -->
         <div class="card card-custom border-0 p-4 mb-4">
-            <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-capsules me-2"></i>Katalog Obat Tersedia</h5>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-capsules me-2"></i>Katalog Obat Tersedia</h5>
+                <a href="{{ route('rekomendasi') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                    <i class="fa-solid fa-hand-holding-medical me-1"></i>Cari Obat by Keluhan
+                </a>
+            </div>
             
-            <form method="GET" action="{{ route('pelanggan.dashboard') }}" class="mb-4">
-                <div class="input-group">
-                    <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
-                    <input type="text" name="search" class="form-control bg-light border-start-0" placeholder="Cari nama obat..." value="{{ request('search') }}">
-                    <button class="btn btn-primary px-4 fw-medium" type="submit">Cari</button>
+            <form method="GET" action="{{ route('pelanggan.dashboard') }}" class="row g-2 mb-4">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="text" name="search" class="form-control bg-light border-start-0" placeholder="Cari nama obat..." value="{{ request('search') }}">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <select name="disease_id" class="form-select bg-light">
+                        <option value="">-- Filter by Keluhan --</option>
+                        @foreach ($diseaseList as $dis)
+                            <option value="{{ $dis->id }}" {{ request('disease_id') == $dis->id ? 'selected' : '' }}>{{ $dis->nama_penyakit }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-primary w-100 fw-medium" type="submit">Filter</button>
+                </div>
+                <div class="col-md-1">
+                    <a href="{{ route('pelanggan.dashboard') }}" class="btn btn-outline-secondary w-100"><i class="fa-solid fa-rotate-left"></i></a>
                 </div>
             </form>
 

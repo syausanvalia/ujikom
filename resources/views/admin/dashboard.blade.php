@@ -82,12 +82,12 @@
 <!-- Financial Summary Row -->
 <div class="row g-4 mb-5">
     <div class="col-md-6">
-        <div class="card card-custom border-0 p-4" style="background: linear-gradient(135deg, #e0f2fe, #bae6fd);">
+        <div class="card card-custom border-0 p-4 bg-grad-purple-light">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <h6 class="text-sky-800 text-uppercase fw-bold fs-8 mb-1">Total Pendapatan Penjualan</h6>
-                    <h2 class="fw-bold text-sky-950 mb-0">Rp {{ number_format($totalSalesRevenue, 0, ',', '.') }}</h2>
-                    <small class="text-sky-700">Akumulasi seluruh transaksi pembelian oleh pelanggan</small>
+                    <h6 class="text-uppercase fw-bold fs-8 mb-1" style="color: #6d28d9 !important;">Total Pendapatan Penjualan</h6>
+                    <h2 class="fw-bold mb-0" style="color: #4c1d95 !important;">Rp {{ number_format($totalSalesRevenue, 0, ',', '.') }}</h2>
+                    <small style="color: #7c3aed !important;">Akumulasi seluruh transaksi pembelian oleh pelanggan</small>
                 </div>
                 <div class="p-3 bg-white rounded-3 text-primary shadow-sm">
                     <i class="fa-solid fa-wallet fs-2"></i>
@@ -97,16 +97,37 @@
     </div>
     
     <div class="col-md-6">
-        <div class="card card-custom border-0 p-4" style="background: linear-gradient(135deg, #fee2e2, #fecaca);">
+        <div class="card card-custom border-0 p-4 bg-grad-red-light">
             <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <h6 class="text-red-800 text-uppercase fw-bold fs-8 mb-1">Total Pengeluaran Pembelian (Restock)</h6>
-                    <h2 class="fw-bold text-red-950 mb-0">Rp {{ number_format($totalRestockCost, 0, ',', '.') }}</h2>
-                    <small class="text-red-700">Akumulasi pengeluaran belanja obat dari supplier</small>
+                    <h6 class="text-uppercase fw-bold fs-8 mb-1" style="color: #991b1b !important;">Total Pengeluaran Pembelian (Restock)</h6>
+                    <h2 class="fw-bold mb-0" style="color: #7f1d1d !important;">Rp {{ number_format($totalRestockCost, 0, ',', '.') }}</h2>
+                    <small style="color: #b91c1c !important;">Akumulasi pengeluaran belanja obat dari supplier</small>
                 </div>
                 <div class="p-3 bg-white rounded-3 text-danger shadow-sm">
                     <i class="fa-solid fa-circle-arrow-down fs-2"></i>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Disease & Symptoms Analytics -->
+<div class="row g-4 mb-5">
+    <div class="col-lg-6">
+        <div class="card card-custom border-0 p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-virus-covid text-primary me-2"></i>Penyakit yang Paling Banyak Dicari</h5>
+            <div style="position: relative; height: 280px; width: 100%;">
+                <canvas id="diseaseSearchesChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card card-custom border-0 p-4 h-100">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-ranking-star text-primary me-2"></i>Obat Terlaris Berdasarkan Kategori</h5>
+            <div style="position: relative; height: 280px; width: 100%;">
+                <canvas id="bestSellingChart"></canvas>
             </div>
         </div>
     </div>
@@ -172,4 +193,78 @@
         </div>
     </div>
 </div>
+@endsection
+
+@section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // 1. Doughnut Chart for Disease Searches
+        const searchesCtx = document.getElementById('diseaseSearchesChart').getContext('2d');
+        const searchLabels = @json($diseaseSearches->pluck('nama_penyakit'));
+        const searchData = @json($diseaseSearches->pluck('count'));
+        const totalSearches = {{ $totalSearches ?: 1 }};
+        const searchPercentages = searchData.map(val => ((val / totalSearches) * 100).toFixed(1));
+
+        new Chart(searchesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: searchLabels.map((lbl, idx) => `${lbl} (${searchPercentages[idx]}%)`),
+                datasets: [{
+                    data: searchData,
+                    backgroundColor: [
+                        '#7c3aed', '#a855f7', '#ec4899', '#f43f5e', 
+                        '#10b981', '#0ea5e9', '#f59e0b', '#6b7280'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: { family: 'Inter', size: 11 }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Bar Chart for Best Selling Drugs per Disease Category
+        const sellingCtx = document.getElementById('bestSellingChart').getContext('2d');
+        const sellingLabels = @json($bestSellingByDisease->pluck('nama_penyakit'));
+        const sellingData = @json($bestSellingByDisease->pluck('total_sold'));
+
+        new Chart(sellingCtx, {
+            type: 'bar',
+            data: {
+                labels: sellingLabels,
+                datasets: [{
+                    label: 'Unit Terjual',
+                    data: sellingData,
+                    backgroundColor: 'rgba(124, 58, 237, 0.7)',
+                    borderColor: '#7c3aed',
+                    borderWidth: 1.5,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { stepSize: 5 }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    });
+</script>
 @endsection

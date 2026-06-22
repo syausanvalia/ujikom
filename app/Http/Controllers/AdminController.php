@@ -43,7 +43,36 @@ class AdminController extends Controller
             ->orderBy('month')
             ->get();
 
-        return view('admin.dashboard', compact('totalPelanggan', 'totalApoteker', 'totalSupplier', 'totalObat', 'totalSalesRevenue', 'totalRestockCost', 'salesPerMonth'));
+        // Analytics: Penyakit yang Paling Banyak Dicari
+        $totalSearches = DB::table('disease_searches')->count();
+        $diseaseSearches = DB::table('disease_searches')
+            ->join('disease_categories', 'disease_searches.disease_id', '=', 'disease_categories.id')
+            ->select('disease_categories.nama_penyakit', DB::raw('count(disease_searches.id) as count'))
+            ->groupBy('disease_categories.id', 'disease_categories.nama_penyakit')
+            ->orderByDesc('count')
+            ->get();
+
+        // Analytics: Obat Terlaris Berdasarkan Kategori Penyakit
+        $bestSellingByDisease = DB::table('disease_medicines')
+            ->join('disease_categories', 'disease_medicines.disease_id', '=', 'disease_categories.id')
+            ->join('penjualan_detail', 'disease_medicines.medicine_id', '=', 'penjualan_detail.KdObat')
+            ->select('disease_categories.nama_penyakit', DB::raw('SUM(penjualan_detail.Jumlah) as total_sold'))
+            ->groupBy('disease_categories.id', 'disease_categories.nama_penyakit')
+            ->orderByDesc('total_sold')
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'totalPelanggan', 
+            'totalApoteker', 
+            'totalSupplier', 
+            'totalObat', 
+            'totalSalesRevenue', 
+            'totalRestockCost', 
+            'salesPerMonth',
+            'diseaseSearches',
+            'totalSearches',
+            'bestSellingByDisease'
+        ));
     }
 
     // --- MANAJEMEN APOTEKER ---
@@ -51,6 +80,12 @@ class AdminController extends Controller
     {
         $apotekers = User::where('role', 'apoteker')->paginate(10);
         return view('admin.apoteker.index', compact('apotekers'));
+    }
+
+    public function indexObat()
+    {
+        $obat = Obat::all();
+        return view('admin.obat.index', compact('obat'));
     }
 
     public function storeApoteker(Request $request)

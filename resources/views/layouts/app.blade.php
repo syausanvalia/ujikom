@@ -13,13 +13,50 @@
     
     <style>
         :root {
-            --primary-color: #0d6efd;
-            --primary-dark: #0a58ca;
-            --bg-sidebar: #0f172a;
-            --bg-sidebar-hover: #1e293b;
-            --accent-color: #38bdf8;
+            /* Theme color tokens */
+            --primary-color: #7c3aed; /* Violet 600 */
+            --primary-dark: #6d28d9;  /* Violet 700 */
+            --bg-sidebar: #ffffff;    /* Light sidebar as in the user's image */
+            --bg-sidebar-hover: #f5f3ff; /* Light violet hover */
+            --accent-color: #a855f7;  /* Purple 500 */
             --font-main: 'Inter', sans-serif;
             --font-headings: 'Outfit', sans-serif;
+
+            /* Bootstrap color overrides */
+            --bs-primary: #7c3aed;
+            --bs-primary-rgb: 124, 58, 237;
+            --bs-primary-bg-subtle: #f5f3ff;
+            --bs-primary-border-subtle: #ddd6fe;
+            --bs-primary-text-emphasis: #6d28d9;
+            
+            --bs-info: #0ea5e9;
+            --bs-info-rgb: 14, 165, 233;
+            --bs-info-bg-subtle: #e0f2fe;
+            --bs-info-border-subtle: #bae6fd;
+            --bs-info-text-emphasis: #0369a1;
+
+            --bs-success: #10b981;
+            --bs-success-rgb: 16, 185, 129;
+            --bs-success-bg-subtle: #d1fae5;
+            --bs-success-border-subtle: #a7f3d0;
+            --bs-success-text-emphasis: #047857;
+
+            --bs-warning: #f59e0b;
+            --bs-warning-rgb: 245, 158, 11;
+            --bs-warning-bg-subtle: #fef3c7;
+            --bs-warning-border-subtle: #fde68a;
+            --bs-warning-text-emphasis: #b45309;
+
+            --bs-danger: #f43f5e;
+            --bs-danger-rgb: 244, 63, 94;
+            --bs-danger-bg-subtle: #ffe4e6;
+            --bs-danger-border-subtle: #fecdd3;
+            --bs-danger-text-emphasis: #be123c;
+            
+            --bs-link-color: #7c3aed;
+            --bs-link-hover-color: #6d28d9;
+            --bs-link-color-rgb: 124, 58, 237;
+            --bs-link-hover-color-rgb: 109, 40, 217;
         }
 
         body {
@@ -41,16 +78,38 @@
             font-weight: 700;
             font-size: 1.5rem;
             color: #0f172a !important;
-            background: linear-gradient(135deg, #0d6efd, #38bdf8);
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Sidebar Styling for Admins & Apoteker */
+        /* Custom Button Overrides for Violet Theme */
+        .btn-primary {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            color: #fff !important;
+        }
+        .btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+            background-color: var(--primary-dark) !important;
+            border-color: var(--primary-dark) !important;
+            color: #fff !important;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25) !important;
+        }
+        .btn-outline-primary {
+            color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+        .btn-outline-primary:hover, .btn-outline-primary:focus, .btn-outline-primary:active {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+            color: #fff !important;
+        }
+
+        /* Sidebar Styling for Admins & Apoteker (White/Light modern) */
         .sidebar {
             width: 260px;
             background-color: var(--bg-sidebar);
-            color: #e2e8f0;
+            color: #334155;
             min-height: 100vh;
             transition: all 0.3s ease;
             position: fixed;
@@ -58,16 +117,17 @@
             bottom: 0;
             left: 0;
             z-index: 100;
-            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.05);
+            box-shadow: 4px 0 15px rgba(124, 58, 237, 0.04);
+            border-right: 1px solid #f3e8ff;
         }
 
         .sidebar .brand {
             padding: 1.5rem 1rem;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid #f3e8ff;
             font-family: var(--font-headings);
             font-weight: 700;
             font-size: 1.25rem;
-            color: #fff;
+            color: #1e1b4b;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -84,7 +144,7 @@
         }
 
         .sidebar-menu a {
-            color: #94a3b8;
+            color: #475569;
             display: flex;
             align-items: center;
             gap: 0.75rem;
@@ -95,15 +155,28 @@
             font-weight: 500;
         }
 
-        .sidebar-menu a:hover, 
-        .sidebar-menu li.active a {
-            color: #fff;
+        .sidebar-menu a i {
+            color: #94a3b8;
+            transition: color 0.2s ease;
+        }
+
+        .sidebar-menu a:hover {
+            color: var(--primary-color);
             background-color: var(--bg-sidebar-hover);
         }
 
+        .sidebar-menu a:hover i {
+            color: var(--primary-color);
+        }
+
         .sidebar-menu a.active-link {
-            color: #fff;
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--primary-color) !important;
+            background-color: #ede9fe !important; /* violet-100 pill */
+            font-weight: 600;
+        }
+
+        .sidebar-menu a.active-link i {
+            color: var(--primary-color) !important;
         }
 
         .main-content {
@@ -118,7 +191,8 @@
             background: #fff;
             padding: 1rem 1.5rem;
             border-radius: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.03);
+            border: 1px solid #f3e8ff;
             margin-bottom: 2rem;
             display: flex;
             justify-content: space-between;
@@ -144,16 +218,16 @@
 
         /* Sleek Cards */
         .card-custom {
-            border: none;
+            border: 1px solid #f3e8ff !important;
             border-radius: 1rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.03);
             background-color: #fff;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card-custom:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 12px 20px -3px rgba(124, 58, 237, 0.1), 0 4px 8px -4px rgba(124, 58, 237, 0.08) !important;
         }
 
         /* Table Styling */
@@ -161,31 +235,55 @@
             background-color: #fff;
             border-radius: 1rem;
             overflow: hidden;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.03);
+            border: 1px solid #f3e8ff;
         }
 
         .table-custom th {
-            background-color: #f8fafc;
+            background-color: #fcfaff;
             font-weight: 600;
             text-transform: uppercase;
             font-size: 0.75rem;
             letter-spacing: 0.05em;
-            color: #64748b;
+            color: #6d28d9;
             padding: 1rem 1.5rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #f3e8ff;
         }
 
         .table-custom td {
             padding: 1rem 1.5rem;
             vertical-align: middle;
-            border-bottom: 1px solid #f1f5f9;
+            border-bottom: 1px solid #fcfaff;
+        }
+
+        /* Custom Gradient Utilities */
+        .bg-grad-primary {
+            background: linear-gradient(135deg, #7c3aed, #a855f7) !important;
+        }
+        .bg-grad-success {
+            background: linear-gradient(135deg, #10b981, #059669) !important;
+        }
+        .bg-grad-danger {
+            background: linear-gradient(135deg, #f43f5e, #e11d48) !important;
+        }
+        .bg-grad-warning {
+            background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+        }
+        .bg-grad-info {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb) !important;
+        }
+        .bg-grad-purple-light {
+            background: linear-gradient(135deg, #ede9fe, #ddd6fe) !important;
+        }
+        .bg-grad-red-light {
+            background: linear-gradient(135deg, #ffe4e6, #fecdd3) !important;
         }
 
         /* Footer styling */
         footer {
             margin-top: auto;
             background-color: #fff;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #f3e8ff;
         }
     </style>
 </head>
@@ -200,7 +298,7 @@
         <!-- Sidebar Navigation for Admin/Apoteker -->
         <div class="sidebar" id="sidebar">
             <div class="brand">
-                <i class="fa-solid fa-heart-pulse text-info fs-4"></i>
+                <i class="fa-solid fa-heart-pulse text-primary fs-4"></i>
                 <span>Apotek Sehat</span>
             </div>
             <ul class="sidebar-menu">
@@ -218,6 +316,11 @@
                     <li>
                         <a href="{{ route('admin.obat_supplier.index') }}" class="{{ request()->routeIs('admin.obat_supplier.*') ? 'active-link' : '' }}">
                             <i class="fa-solid fa-pills"></i> Obat & Supplier
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('admin.disease.index') }}" class="{{ request()->routeIs('admin.disease.*') ? 'active-link' : '' }}">
+                            <i class="fa-solid fa-virus"></i> Kelola Penyakit
                         </a>
                     </li>
                     <li>
@@ -301,6 +404,9 @@
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('home') ? 'active fw-semibold text-primary' : '' }}" href="{{ route('home') }}">Beranda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('rekomendasi') ? 'active fw-semibold text-primary' : '' }}" href="{{ route('rekomendasi') }}">Rekomendasi Obat</a>
                         </li>
                         @if ($user && $user->role === 'pelanggan')
                             <li class="nav-item">

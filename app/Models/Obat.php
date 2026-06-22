@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\Supplier;
 use App\Models\PenjualanDetail;
 use App\Models\PembelianDetail;
+use App\Models\DiseaseCategory;
 
 class Obat extends Model
 {
@@ -56,5 +57,11 @@ class Obat extends Model
     public function pembelianDetail()
     {
         return $this->hasMany(PembelianDetail::class, 'KdObat', 'KdObat');
+    }
+
+    // Relasi ke kategori penyakit
+    public function diseases()
+    {
+        return $this->belongsToMany(DiseaseCategory::class, 'disease_medicines', 'medicine_id', 'disease_id', 'KdObat', 'id');
     }
 }

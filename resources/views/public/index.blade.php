@@ -2,7 +2,7 @@
 
 @section('content')
 <!-- Hero Section -->
-<div class="row align-items-center mb-5 bg-primary text-white p-5 rounded-4 shadow-sm" style="background: linear-gradient(135deg, #0d6efd, #0284c7);">
+<div class="row align-items-center mb-5 bg-grad-primary text-white p-5 rounded-4 shadow-sm">
     <div class="col-lg-7">
         <h1 class="display-4 fw-bold mb-3">Temukan Obat yang Anda Butuhkan</h1>
         <p class="lead mb-4">Apotek Sehat melayani kebutuhan farmasi Anda dengan cepat, aman, dan terpercaya. Daftar sekarang untuk melakukan transaksi pembelian secara langsung.</p>
@@ -55,24 +55,64 @@
 </div>
 
 <!-- Search & Filter Area -->
-<div class="card card-custom border-0 p-4 mb-4">
+<div class="card card-custom border-0 p-4 mb-4 shadow-sm">
+    <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-filter me-2"></i>Filter & Cari Obat</h5>
     <form method="GET" action="{{ route('home') }}" class="row g-3">
-        <div class="col-md-6">
+        <!-- Row 1 -->
+        <div class="col-md-4">
+            <label class="form-label text-muted fs-7 mb-1">Nama Obat</label>
             <div class="input-group">
                 <span class="input-group-text bg-light border-end-0"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
                 <input type="text" name="search" class="form-control bg-light border-start-0" placeholder="Cari nama obat..." value="{{ request('search') }}">
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-2">
+            <label class="form-label text-muted fs-7 mb-1">Jenis Sediaan</label>
             <select name="jenis" class="form-select bg-light">
-                <option value="">-- Semua Jenis --</option>
+                <option value="">-- Semua --</option>
                 @foreach ($jenisList as $jenis)
                     <option value="{{ $jenis }}" {{ request('jenis') == $jenis ? 'selected' : '' }}>{{ $jenis }}</option>
                 @endforeach
             </select>
         </div>
-        <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-primary fw-semibold">Filter</button>
+        <div class="col-md-3">
+            <label class="form-label text-muted fs-7 mb-1">Keluhan Penyakit</label>
+            <select name="disease_id" class="form-select bg-light">
+                <option value="">-- Semua Keluhan --</option>
+                @foreach ($diseaseList as $dis)
+                    <option value="{{ $dis->id }}" {{ request('disease_id') == $dis->id ? 'selected' : '' }}>{{ $dis->nama_penyakit }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label text-muted fs-7 mb-1">Supplier</label>
+            <select name="supplier_id" class="form-select bg-light">
+                <option value="">-- Semua Supplier --</option>
+                @foreach ($supplierList as $sup)
+                    <option value="{{ $sup->KdSuplier }}" {{ request('supplier_id') == $sup->KdSuplier ? 'selected' : '' }}>{{ $sup->NmSupler }}</option>
+                @endforeach
+            </select>
+        </div>
+        <!-- Row 2 -->
+        <div class="col-md-3">
+            <label class="form-label text-muted fs-7 mb-1">Harga Minimum (Rp)</label>
+            <input type="number" name="price_min" class="form-control bg-light" placeholder="Contoh: 1000" value="{{ request('price_min') }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label text-muted fs-7 mb-1">Harga Maksimum (Rp)</label>
+            <input type="number" name="price_max" class="form-control bg-light" placeholder="Contoh: 20000" value="{{ request('price_max') }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label text-muted fs-7 mb-1">Status Stok</label>
+            <select name="stok_status" class="form-select bg-light">
+                <option value="">-- Semua Status --</option>
+                <option value="tersedia" {{ request('stok_status') == 'tersedia' ? 'selected' : '' }}>Tersedia</option>
+                <option value="habis" {{ request('stok_status') == 'habis' ? 'selected' : '' }}>Habis</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end gap-2">
+            <button type="submit" class="btn btn-primary fw-semibold flex-grow-1"><i class="fa-solid fa-filter me-1"></i>Filter</button>
+            <a href="{{ route('home') }}" class="btn btn-outline-secondary fw-semibold"><i class="fa-solid fa-rotate-left"></i></a>
         </div>
     </form>
 </div>

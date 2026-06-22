@@ -6,6 +6,7 @@ use App\Models\Obat;
 use App\Models\Penjualan;
 use App\Models\PenjualanDetail;
 use App\Models\Pelanggan;
+use App\Models\DiseaseCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -26,7 +27,16 @@ class PelangganController extends Controller
             $query->where('NmObat', 'like', '%' . $request->search . '%');
         }
 
+        if ($request->filled('disease_id')) {
+            $query->whereHas('diseases', function ($q) use ($request) {
+                $q->where('disease_categories.id', $request->disease_id);
+            });
+        }
+
         $obats = $query->paginate(10)->withQueryString();
+
+        // Disease categories for filter dropdown
+        $diseaseList = DiseaseCategory::orderBy('nama_penyakit')->get();
 
         // Get past purchase transactions
         $historiPenjualan = Penjualan::with(['penjualanDetail.obat'])
@@ -34,7 +44,7 @@ class PelangganController extends Controller
             ->orderByDesc('TglNota')
             ->get();
 
-        return view('pelanggan.dashboard', compact('pelanggan', 'obats', 'historiPenjualan'));
+        return view('pelanggan.dashboard', compact('pelanggan', 'obats', 'historiPenjualan', 'diseaseList'));
     }
 
     public function beli(Request $request)

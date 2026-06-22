@@ -6,10 +6,13 @@ use App\Http\Controllers\PublicController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\ApotekerController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\DiseaseCategoryController;
+use App\Http\Controllers\RecommendationController;
 
 // Public Routes
 Route::get('/', [PublicController::class, 'home'])->name('home');
 Route::get('/obat/{kdObat}', [PublicController::class, 'detail'])->name('obat.detail');
+Route::get('/rekomendasi', [RecommendationController::class, 'index'])->name('rekomendasi');
 
 // Guest Auth Routes
 Route::middleware('guest')->group(function () {
@@ -54,6 +57,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/apoteker', [AdminController::class, 'indexApoteker'])->name('apoteker.index');
     Route::post('/apoteker', [AdminController::class, 'storeApoteker'])->name('apoteker.store');
     Route::put('/apoteker/{id}', [AdminController::class, 'updateApoteker'])->name('apoteker.update');
+    Route::get('/apoteker/obat', [AdminController::class, 'indexObat'])->name('obat.index');
     
     // Manajemen Obat & Supplier
     Route::get('/obat-supplier', [AdminController::class, 'indexObatSupplier'])->name('obat_supplier.index');
@@ -66,5 +70,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Laporan & Rekapitulasi
     Route::get('/laporan', [AdminController::class, 'laporan'])->name('laporan');
     Route::post('/pembelian', [AdminController::class, 'storePembelian'])->name('pembelian.store');
+
+    // Manajemen Kategori Penyakit & Gejala
+    Route::resource('/disease', DiseaseCategoryController::class)->except(['create', 'show', 'edit']);
 });
 
