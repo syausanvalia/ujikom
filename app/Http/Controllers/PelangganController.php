@@ -108,4 +108,50 @@ class PelangganController extends Controller
             return back()->with('error', 'Terjadi kesalahan saat memproses pembelian: ' . $e->getMessage());
         }
     }
+
+    public function profile()
+    {
+        $pelanggan = Auth::user()->pelanggan;
+        if (!$pelanggan) {
+            return redirect()->route('home')->with('error', 'Profil pelanggan tidak ditemukan.');
+        }
+        return view('pelanggan.profile', compact('pelanggan'));
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $pelanggan = Auth::user()->pelanggan;
+        if (!$pelanggan) {
+            return back()->with('error', 'Profil pelanggan tidak ditemukan.');
+        }
+
+        $user = Auth::user();
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
+            'Telpon' => 'required|string|max:20',
+            'Kota' => 'required|string|max:100',
+            'Alamat' => 'required|string|max:255',
+            'password' => 'nullable|string|min:8|confirmed',
+        ]);
+
+        // Update user
+        $user->name = $request->name;
+        $user->email = $request->email;
+        if ($request->filled('password')) {
+            $user->password = bcrypt($request->password);
+        }
+        $user->save();
+
+        // Update pelanggan
+        $pelanggan->update([
+            'NmPelanggan' => $request->name,
+            'Telpon' => $request->Telpon,
+            'Kota' => $request->Kota,
+            'Alamat' => $request->Alamat,
+        ]);
+
+        return back()->with('success', 'Profil Anda berhasil diperbarui.');
+    }
 }

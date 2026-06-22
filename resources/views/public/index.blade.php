@@ -1,19 +1,213 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- Hero Section -->
-<div class="row align-items-center mb-5 bg-grad-primary text-white p-5 rounded-4 shadow-sm">
-    <div class="col-lg-7">
-        <h1 class="display-4 fw-bold mb-3">Temukan Obat yang Anda Butuhkan</h1>
-        <p class="lead mb-4">Apotek Sehat melayani kebutuhan farmasi Anda dengan cepat, aman, dan terpercaya. Daftar sekarang untuk melakukan transaksi pembelian secara langsung.</p>
-        @guest
-            <a href="{{ route('register') }}" class="btn btn-light btn-lg text-primary fw-semibold px-4 me-2">Buat Akun</a>
-            <a href="{{ route('login') }}" class="btn btn-outline-light btn-lg px-4">Masuk</a>
-        @endguest
+<!-- Hero Carousel Promo Slider -->
+<style>
+    .promo-carousel {
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(124, 58, 237, 0.18);
+        margin-bottom: 2.5rem;
+    }
+    .promo-carousel .carousel-item {
+        min-height: 320px;
+        transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    }
+    .promo-slide {
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        padding: 3rem 3.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+    .promo-slide::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        pointer-events: none;
+    }
+    .promo-slide::after {
+        content: '';
+        position: absolute;
+        bottom: -40%;
+        left: -10%;
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
+        pointer-events: none;
+    }
+    .promo-slide-1 { background: linear-gradient(135deg, #7c3aed, #a855f7, #6d28d9); }
+    .promo-slide-2 { background: linear-gradient(135deg, #ff8da1, #f472b6, #ec4899); }
+    .promo-slide-3 { background: linear-gradient(135deg, #0369a1, #0ea5e9, #0284c7); }
+    .promo-slide-4 { background: linear-gradient(135deg, #ffd194, #fdba74, #f97316); }
+
+    .promo-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #fff;
+        padding: 6px 16px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1rem;
+    }
+    .promo-discount {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.95);
+        color: #7c3aed;
+        padding: 8px 20px;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 800;
+        margin-top: 0.75rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    .promo-slide-2 .promo-discount { color: #ec4899; }
+    .promo-slide-3 .promo-discount { color: #0369a1; }
+    .promo-slide-4 .promo-discount { color: #f97316; }
+
+    .promo-icon-bg {
+        position: absolute;
+        right: 4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 9rem;
+        opacity: 0.1;
+        color: #fff;
+    }
+
+    .promo-carousel .carousel-indicators {
+        bottom: 16px;
+        margin-bottom: 0;
+    }
+    .promo-carousel .carousel-indicators button {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.7);
+        background: transparent;
+        opacity: 0.6;
+        transition: all 0.3s ease;
+        margin: 0 4px;
+    }
+    .promo-carousel .carousel-indicators button.active {
+        background: #fff;
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    .promo-carousel .carousel-control-prev,
+    .promo-carousel .carousel-control-next {
+        width: 48px;
+        height: 48px;
+        top: 50%;
+        transform: translateY(-50%);
+        bottom: auto;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        border-radius: 14px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        margin: 0 12px;
+    }
+    .promo-carousel:hover .carousel-control-prev,
+    .promo-carousel:hover .carousel-control-next {
+        opacity: 1;
+    }
+
+    @media (max-width: 767.98px) {
+        .promo-slide {
+            padding: 2rem 1.5rem;
+            min-height: 280px;
+        }
+        .promo-slide h2 { font-size: 1.5rem !important; }
+        .promo-icon-bg { display: none; }
+    }
+</style>
+
+<div id="promoCarousel" class="carousel slide promo-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="3"></button>
     </div>
-    <div class="col-lg-5 text-center d-none d-lg-block">
-        <i class="fa-solid fa-pills" style="font-size: 10rem; opacity: 0.15;"></i>
+
+    <!-- Slides -->
+    <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+            <div class="promo-slide promo-slide-1">
+                <div class="position-relative" style="z-index:2;">
+                    <span class="promo-badge"><i class="fa-solid fa-tag me-1"></i> Promo Spesial</span>
+                    <h2 class="text-white fw-bold mb-2" style="font-size:2.2rem; line-height:1.2;">Diskon Obat Generik<br>Hingga 30%!</h2>
+                    <p class="text-white mb-3" style="opacity:0.85; max-width:500px;">Dapatkan harga terbaik untuk obat generik berkualitas. Promo berlaku untuk semua pelanggan terdaftar.</p>
+                    <div class="promo-discount"><i class="fa-solid fa-percent"></i> HEMAT 30%</div>
+                </div>
+                <i class="fa-solid fa-capsules promo-icon-bg"></i>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+            <div class="promo-slide promo-slide-2">
+                <div class="position-relative" style="z-index:2;">
+                    <span class="promo-badge"><i class="fa-solid fa-truck-fast me-1"></i> Gratis Ongkir</span>
+                    <h2 class="text-white fw-bold mb-2" style="font-size:2.2rem; line-height:1.2;">Vitamin & Suplemen<br>Beli 2 Gratis 1</h2>
+                    <p class="text-white mb-3" style="opacity:0.85; max-width:500px;">Jaga daya tahan tubuh Anda! Promo vitamin dan suplemen pilihan di Apotek Lyaa.</p>
+                    <div class="promo-discount"><i class="fa-solid fa-gift"></i> BELI 2 GRATIS 1</div>
+                </div>
+                <i class="fa-solid fa-pills promo-icon-bg"></i>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+            <div class="promo-slide promo-slide-3">
+                <div class="position-relative" style="z-index:2;">
+                    <span class="promo-badge"><i class="fa-solid fa-stethoscope me-1"></i> Konsultasi Gratis</span>
+                    <h2 class="text-white fw-bold mb-2" style="font-size:2.2rem; line-height:1.2;">Konsultasi Obat<br>Bersama Apoteker Kami</h2>
+                    <p class="text-white mb-3" style="opacity:0.85; max-width:500px;">Bingung memilih obat yang tepat? Konsultasikan langsung dengan apoteker profesional kami, gratis!</p>
+                    <div class="promo-discount"><i class="fa-solid fa-user-doctor"></i> 100% GRATIS</div>
+                </div>
+                <i class="fa-solid fa-prescription-bottle-medical promo-icon-bg"></i>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item">
+            <div class="promo-slide promo-slide-4">
+                <div class="position-relative" style="z-index:2;">
+                    <span class="promo-badge"><i class="fa-solid fa-fire me-1"></i> Flash Sale</span>
+                    <h2 class="text-white fw-bold mb-2" style="font-size:2.2rem; line-height:1.2;">Flash Sale Mingguan<br>Diskon Hingga 50%!</h2>
+                    <p class="text-white mb-3" style="opacity:0.85; max-width:500px;">Setiap minggu ada promo flash sale obat pilihan. Jangan lewatkan kesempatan hemat!</p>
+                    <div class="promo-discount"><i class="fa-solid fa-bolt"></i> DISKON 50%</div>
+                </div>
+                <i class="fa-solid fa-mortar-pestle promo-icon-bg"></i>
+            </div>
+        </div>
     </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
 </div>
 
 <!-- Stats Row -->

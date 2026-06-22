@@ -4,7 +4,7 @@
 <div class="row mb-4">
     <div class="col-12">
         <h2 class="fw-bold mb-1">Dashboard Admin</h2>
-        <p class="text-muted">Apotek Sehat - Panel Utama Manajemen Sistem dan Integrasi Data</p>
+        <p class="text-muted">Apotek Lyaa - Panel Utama Manajemen Sistem dan Integrasi Data</p>
     </div>
 </div>
 

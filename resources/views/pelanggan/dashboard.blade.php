@@ -1,98 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="row g-4">
-    <!-- Pelanggan Profile Card -->
-    <div class="col-lg-4">
-        <div class="card card-custom border-0 p-4 mb-4">
-            <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-address-card me-2"></i>Profil Pelanggan</h5>
-            <div class="text-center mb-4">
-                <div class="p-3 bg-light rounded-circle d-inline-block mb-3">
-                    <i class="fa-solid fa-circle-user text-primary" style="font-size: 4rem;"></i>
-                </div>
-                <h5 class="fw-bold mb-1">{{ $pelanggan->NmPelanggan }}</h5>
-                <span class="badge bg-secondary-subtle text-secondary px-3 py-2">{{ $pelanggan->KdPelanggan }}</span>
-            </div>
-            
-            <div class="table-responsive">
-                <table class="table table-sm table-borderless">
-                    <tbody>
-                        <tr>
-                            <td class="text-muted ps-0" style="width: 100px;">Alamat</td>
-                            <td class="fw-medium">: {{ $pelanggan->Alamat }}</td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted ps-0">Kota</td>
-                            <td class="fw-medium">: {{ $pelanggan->Kota }}</td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted ps-0">No. Telpon</td>
-                            <td class="fw-medium">: {{ $pelanggan->Telpon }}</td>
-                        </tr>
-                        <tr>
-                            <td class="text-muted ps-0">Akun Email</td>
-                            <td class="fw-medium" style="word-break: break-all;">: {{ auth()->user()->email }}</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Quick Purchase Form -->
-        <div class="card card-custom border-0 p-4">
-            <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-cart-shopping me-2"></i>Beli Obat Langsung</h5>
-            <form action="{{ route('pelanggan.beli') }}" method="POST">
-                @csrf
-                <div class="mb-3">
-                    <label for="KdObat" class="form-label fw-medium">Pilih Obat</label>
-                    <select name="KdObat" id="KdObat" class="form-select bg-light" required>
-                        <option value="">-- Pilih Obat --</option>
-                        @foreach ($obats as $obat)
-                            <option value="{{ $obat->KdObat }}" 
-                                    data-price="{{ $obat->HargaJual }}" 
-                                    data-stock="{{ $obat->Stok }}" 
-                                    data-unit="{{ $obat->Satuan }}"
-                                    {{ request('select') === $obat->KdObat ? 'selected' : '' }}>
-                                {{ $obat->NmObat }} (Rp {{ number_format($obat->HargaJual, 0, ',', '.') }})
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="mb-3">
-                    <label for="Jumlah" class="form-label fw-medium">Jumlah</label>
-                    <div class="input-group">
-                        <input type="number" name="Jumlah" id="Jumlah" class="form-control bg-light" min="1" required placeholder="0">
-                        <span class="input-group-text bg-light text-muted" id="drug-unit">-</span>
-                    </div>
-                    <small class="text-muted mt-1 d-block" id="stock-feedback"></small>
-                </div>
-
-                <!-- Price preview block -->
-                <div class="bg-light p-3 rounded-3 mb-4 d-none" id="price-preview-block">
-                    <div class="d-flex justify-content-between mb-1">
-                        <span class="text-muted">Subtotal:</span>
-                        <span id="subtotal-val">Rp 0</span>
-                    </div>
-                    <div class="d-flex justify-content-between border-top pt-2 mt-2">
-                        <span class="fw-bold">Total Pembayaran:</span>
-                        <span class="fw-bold text-primary" id="total-val">Rp 0</span>
-                    </div>
-                </div>
-
-                <div class="d-grid">
-                    <button type="submit" class="btn btn-primary fw-semibold py-2" style="border-radius: 0.5rem;">
-                        Konfirmasi Pembelian
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Active Catalog & Purchase History -->
+<div class="row g-4 mb-4">
+    <!-- Active Catalog for logged in customer -->
     <div class="col-lg-8">
-        <!-- Drug Catalog for logged in customer -->
-        <div class="card card-custom border-0 p-4 mb-4">
+        <div class="card card-custom border-0 p-4">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <h5 class="fw-bold mb-0 text-primary"><i class="fa-solid fa-capsules me-2"></i>Katalog Obat Tersedia</h5>
                 <a href="{{ route('rekomendasi') }}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
@@ -171,8 +83,64 @@
                 {{ $obats->links('pagination::bootstrap-5') }}
             </div>
         </div>
+    </div>
 
-        <!-- History Purchase table -->
+    <!-- Quick Purchase Form -->
+    <div class="col-lg-4">
+        <div class="card card-custom border-0 p-4">
+            <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-cart-shopping me-2"></i>Beli Obat Langsung</h5>
+            <form action="{{ route('pelanggan.beli') }}" method="POST">
+                @csrf
+                <div class="mb-3">
+                    <label for="KdObat" class="form-label fw-medium">Pilih Obat</label>
+                    <select name="KdObat" id="KdObat" class="form-select bg-light" required>
+                        <option value="">-- Pilih Obat --</option>
+                        @foreach ($obats as $obat)
+                            <option value="{{ $obat->KdObat }}" 
+                                    data-price="{{ $obat->HargaJual }}" 
+                                    data-stock="{{ $obat->Stok }}" 
+                                    data-unit="{{ $obat->Satuan }}"
+                                    {{ request('select') === $obat->KdObat ? 'selected' : '' }}>
+                                {{ $obat->NmObat }} (Rp {{ number_format($obat->HargaJual, 0, ',', '.') }})
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Jumlah" class="form-label fw-medium">Jumlah</label>
+                    <div class="input-group">
+                        <input type="number" name="Jumlah" id="Jumlah" class="form-control bg-light" min="1" required placeholder="0">
+                        <span class="input-group-text bg-light text-muted" id="drug-unit">-</span>
+                    </div>
+                    <small class="text-muted mt-1 d-block" id="stock-feedback"></small>
+                </div>
+
+                <!-- Price preview block -->
+                <div class="bg-light p-3 rounded-3 mb-4 d-none" id="price-preview-block">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Subtotal:</span>
+                        <span id="subtotal-val">Rp 0</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-top pt-2 mt-2">
+                        <span class="fw-bold">Total Pembayaran:</span>
+                        <span class="fw-bold text-primary" id="total-val">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary fw-semibold py-2" style="border-radius: 0.5rem;">
+                        Konfirmasi Pembelian
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- History Purchase table -->
+    <div class="col-lg-12">
         <div class="card card-custom border-0 p-4">
             <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-clock-rotate-left me-2"></i>Histori Pembelian Saya</h5>
             <div class="table-responsive">

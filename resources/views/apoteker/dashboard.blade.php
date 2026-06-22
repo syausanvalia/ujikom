@@ -4,7 +4,7 @@
 <div class="row mb-4">
     <div class="col-12">
         <h2 class="fw-bold mb-1">Dashboard Apoteker</h2>
-        <p class="text-muted">Apotek Sehat - Halaman Ringkasan Data Operasional Apotek</p>
+        <p class="text-muted">Apotek Lyaa - Halaman Ringkasan Data Operasional Apotek</p>
     </div>
 </div>
 

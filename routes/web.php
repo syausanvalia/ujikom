@@ -29,6 +29,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middl
 Route::middleware(['auth', 'role:pelanggan'])->prefix('pelanggan')->name('pelanggan.')->group(function () {
     Route::get('/dashboard', [PelangganController::class, 'dashboard'])->name('dashboard');
     Route::post('/beli', [PelangganController::class, 'beli'])->name('beli');
+    Route::get('/profile', [PelangganController::class, 'profile'])->name('profile');
+    Route::post('/profile', [PelangganController::class, 'updateProfile'])->name('profile.update');
 });
 
 // Apoteker Protected Routes
